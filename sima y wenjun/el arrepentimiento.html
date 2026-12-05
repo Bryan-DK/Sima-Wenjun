@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Fénix y el Cabello Blanco — Para Ti</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Playfair Display y Noto Serif SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0b0a0c',
+                        surface: '#141216',
+                        ivory: '#f5f2ed',
+                        ash: '#a39e98',
+                        dim: '#6e6862',
+                        amberGold: '#d4a373',
+                        roseGold: '#c97b63',
+                        crimsonSoft: '#9e3f3f',
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        chinese: ['"Noto Serif SC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo cinematográfico oscuro con luz ambiental cálida */
+        body {
+            background-color: #0b0a0c;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(212, 163, 115, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 45%, rgba(201, 123, 99, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 50% 90%, rgba(158, 63, 63, 0.06) 0%, transparent 50%);
+            color: #f5f2ed;
+            overflow-x: hidden;
+        }
+
+        /* Lienzo de partículas sutiles de luz */
+        #ambient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Vidrio esmerilado (Glassmorphism moderno) */
+        .glass-card {
+            background: rgba(24, 21, 27, 0.58);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        .glass-card-warm {
+            background: linear-gradient(145deg, rgba(32, 26, 28, 0.72), rgba(18, 16, 20, 0.85));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 163, 115, 0.22);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Animaciones suaves de aparición al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Separador editorial moderno */
+        .modern-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 163, 115, 0.28), transparent);
+        }
+
+        /* Interacción de fichas numéricas */
+        .number-tile {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .number-tile:hover {
+            background: rgba(212, 163, 115, 0.08);
+            border-color: rgba(212, 163, 115, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Pulso sutil para el carácter ausente */
+        @keyframes pulseRose {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(201, 123, 99, 0.35); }
+            50% { box-shadow: 0 0 0 10px rgba(201, 123, 99, 0); }
+        }
+        .missing-char-pulse {
+            animation: pulseRose 2.6s infinite;
+        }
+
+        /* Scrollbar minimalista oscuro */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0a0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2b262e;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a373;
+        }
+
+        /* Carrusel horizontal para El fénix en busca del fénix */
+        .poem-carousel-box {
+        margin: 1.75rem 0;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(251, 191, 36, 0.22);
+        border-radius: 1.1rem;
+        padding: 1.35rem;
+        backdrop-filter: blur(12px);
+        }
+
+        .poem-carousel-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .poem-carousel-title {
+        font-size: 0.82rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #fbbf24;
+        font-weight: 600;
+        }
+
+        .poem-tabs {
+        display: flex;
+        gap: 0.4rem;
+        background: rgba(0, 0, 0, 0.35);
+        padding: 0.25rem;
+        border-radius: 999px;
+        }
+
+        .poem-tab {
+        background: transparent;
+        border: none;
+        color: #a1a1aa;
+        font-size: 0.75rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        }
+
+        .poem-tab.active {
+        background: rgba(251, 191, 36, 0.18);
+        color: #fde68a;
+        font-weight: 600;
+        }
+
+        .poem-slider {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        gap: 1.25rem;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE/Edge */
+        }
+
+        .poem-slider::-webkit-scrollbar {
+        display: none; /* Chrome/Safari */
+        }
+
+        .poem-slide {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+        max-height: 310px;
+        overflow-y: auto;
+        padding-right: 0.35rem;
+        font-style: italic;
+        line-height: 1.85;
+        color: #e4e4e7;
+        font-size: 0.96rem;
+        }
+
+        .poem-slide p {
+        margin-bottom: 0.9rem;
+        }
+
+        .poem-slide p:last-child {
+        margin-bottom: 0;
+        }
+
+        .swipe-hint {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.4rem;
+        margin-top: 0.75rem;
+        font-size: 0.72rem;
+        color: #a1a1aa;
+        letter-spacing: 0.05em;
+        }
+
+        .audio-player-box {
+        margin-top: 1rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        }
+
+        .audio-label {
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #f9a8d4;
+        }
+
+        .audio-player-box audio {
+        width: 100%;
+        height: 36px;
+        border-radius: 999px;
+        accent-color: #fbbf24;
+        color-scheme: dark;
+        }
+
+
+        /* Enlaces adicionales: Canción 1 y Canción 2 */
+.extra-songs-box {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.extra-songs-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fbbf24;
+}
+
+.song-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+}
+
+.song-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  color: #f4f4f5;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.song-link-card:hover {
+  transform: translateY(-2px);
+  background: rgba(251, 191, 36, 0.08);
+  border-color: rgba(249, 168, 212, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.song-link-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.song-link-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f9a8d4;
+  font-weight: 600;
+}
+
+.song-link-title {
+  font-size: 0.9rem;
+  color: #fde68a;
+}
+
+.song-link-arrow {
+  font-size: 0.95rem;
+  color: #fbbf24;
+  transition: transform 0.25s ease;
+}
+
+.song-link-card:hover .song-link-arrow {
+  transform: translateX(3px);
+}
+
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-roseGold selection:text-obsidian relative">
+
+    <!-- Lienzo ambiental de partículas cálidas -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Navegación superior minimalista + Barra de progreso de lectura -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-obsidian/75 border-b border-white/[0.06]">
+        <!-- Barra de progreso -->
+        <div class="w-full h-[2px] bg-white/[0.04]">
+            <div id="reading-progress" class="h-full bg-gradient-to-r from-amberGold to-roseGold w-0 transition-all duration-150"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="font-chinese text-xs tracking-widest text-amberGold/90 border border-amberGold/30 px-2 py-0.5 rounded">白发之歌</span>
+                <span class="text-xs sm:text-sm text-ash font-light tracking-wide">Para la mujer mas hermosa, Nayra</span>
+            </div>
+
+            <!-- Reproductor minimalista del Qin -->
+            <button id="qin-btn" onclick="playQinNote()" class="group flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-ivory text-xs transition-all active:scale-95">
+                <span id="qin-icon" class="w-2 h-2 rounded-full bg-amberGold group-hover:scale-125 transition-all"></span>
+                <span class="font-normal tracking-wide text-ash group-hover:text-ivory transition-colors">Nota de <em class="font-serif text-amberGold">Qin</em></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 pt-28 pb-28">
+
+        <!-- HERO / PRÓLOGO CINEMATOGRÁFICO -->
+        <section class="min-h-[82vh] flex flex-col justify-center items-start sm:items-center sm:text-center mb-20 reveal active">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-8">
+                <span class="w-1.5 h-1.5 rounded-full bg-roseGold"></span>
+                <a
+                href="https://baike.baidu.com/en/item/Zhuo%20Wenjun/948499"
+                 target="_blank"
+                class="inline-block text-[11px] uppercase tracking-[0.25em] text-amberGold font-medium
+                        no-underline transition-opacity duration-300 hover:opacity-80
+                        focus:outline-none focus-visible:ring-2 focus-visible:ring-amberGold/60 rounded"
+                >
+                Dinastía Han • Siglo II a. C.
+                </a>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-[64px] font-normal text-ivory leading-[1.08] tracking-tight mb-7">
+                El fénix que no vio<br>
+                <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-amberGold via-roseGold to-amberGold">el valor de quien lo amaba</span>
+            </h1>
+
+            <p class="max-w-xl text-base sm:text-lg text-ash leading-relaxed font-light mb-10">
+                Antes de pedirte que me escuches, quiero contarte una historia antigua. Porque al leerla vi reflejado cada uno de mis errores, y te vi a ti en su nobleza.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="#capitulo-1" onclick="playQinNote()" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-amberGold to-roseGold text-obsidian font-medium text-sm tracking-wide hover:opacity-95 transition-all shadow-lg shadow-roseGold/15 active:scale-95">
+                    Comenzar a leer
+                </a>
+                <a href="#mi-carta" class="px-6 py-3.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-ash hover:text-ivory text-sm font-light transition-all">
+                    Ir directo a mis palabras
+                </a>
+            </div>
+        </section>
+
+        <div class="modern-divider my-20"></div>
+
+        <!-- CAPÍTULO I -->
+        <article id="capitulo-1" class="mb-28 reveal">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="font-chinese text-amberGold text-sm">一</span>
+                <span class="h-px w-6 bg-amberGold/40"></span>
+                <span class="text-[11px] uppercase tracking-[0.25em] text-ash font-medium">Capítulo I</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl text-ivory font-normal mb-7">
+                La melodía que cruzó el muro
+            </h2>
+            <div class="space-y-5 text-ash text-base sm:text-[17px] leading-[1.85] font-light">
+                <p>
+                    Durante la dinastía Han Occidental, en el condado de Linqiong, vivía <strong class="font-medium text-ivory">Zhuo Wenjun</strong>. Hija de Zhuo Wangsun, uno de los hombres más acaudalados de Sichuan, creció rodeada de salones ornamentados, jardines inmensos y una vida libre de carencias.
+                </p>
+                <p>
+                    Pero lo que hacía extraordinaria a Zhuo Wenjun no era el oro de su familia, sino su sensibilidad. Poseía una mente brillante para la literatura y un oído excepcional para el <em>qin</em>, la cítara tradicional de siete cuerdas cuya música solo comprenden quienes saben escuchar con el corazón.
+                </p>
+                <p>
+                    Un día llegó a la ciudad <strong class="font-medium text-ivory">Sima Xiangru</strong>, un erudito talentoso pero sin fortuna ni hogar propio. Invitado a un banquete en la mansión de los Zhuo, y sabiendo que Wenjun observaba discretamente detrás de una puerta entreabierta, pulsó las cuerdas para interpretar <em>«El fénix en busca del fénix»</em>: una melodía que confesaba su amor con valentía y sutileza.
+                </p>
+            </div>
+            <div class="poem-carousel-box">
+  <div class="poem-carousel-header">
+    <span class="poem-carousel-title">«El fénix en busca del fénix» · 凤求凰</span>
+    <div class="poem-tabs">
+      <button type="button" class="poem-tab active" onclick="goToPoemSlide(0)">•</button>
+      <button type="button" class="poem-tab" onclick="goToPoemSlide(1)">••</button>
+    </div>
+  </div>
+
+  <div class="poem-slider" id="phoenixSlider" onscroll="syncPoemTabs()">
+    <!-- Slide 1: Versión corta -->
+    <div class="poem-slide">
+      <p>
+        «Fénix, oh fénix, vuelve a casa; ha vagado por los cuatro mares en busca de su compañera. 
+        Mientras no era el momento adecuado, no tenía adónde ir; ¿quién iba a imaginar que esta noche llegaría a este salón? 
+        Una dama encantadora y modesta se sienta en su habitación; la habitación tan cerca, la persona tan lejos, me parte el corazón. 
+        ¿Cómo podríamos entrelazar nuestros cuellos como patos mandarines, y ascender y descender juntos mientras volamos?»
+      </p>
+      <a href="https://lingxian.app/en/blog/sima-xiangru-qintiao">Ver letra de la cancion</a>
+    </div>
+
+    <!-- Slide 2: Versión larga -->
+    <div class="poem-slide">
+      <p>
+        «Hay una belleza, al verla no puedo olvidarla. Un día sin verla, la añoro hasta el delirio. 
+        El fénix vuela y se remonta, recorriendo los cuatro mares en busca de su fenghuang. 
+        Ay, la bella dama no está en el muro oriental. Tomando el qin en lugar de palabras, expreso brevemente mi corazón sincero. 
+        ¿Cuándo consentirás, para calmar mi indecisión? Deseo que nuestras virtudes se emparejen, tomados de la mano avanzaremos juntos. 
+        Si no podemos volar juntos, me sumiré en la perdición. ¡Oh, fénix, fénix, regresa a tu tierra natal! 
+        Deambulando por los cuatro mares en busca de tu fenghuang. En tiempos no encontrados, sin rumbo fijo, ¡quién hubiera pensado que hoy ascendería a este salón! 
+        Hay una doncella bella y virtuosa en su aposento, la habitación está cerca pero la persona lejos, envenenando mis entrañas. 
+        ¿Qué destino nos hará entrelazar el cuello como patos mandarines? ¿Por qué, elevándonos y descendiendo, no remontamos el vuelo juntos? 
+        ¡Oh, fenghuang, fenghuang, ven a posarte conmigo, encuentra un nido y sé mi consorte para siempre! 
+        Nuestros sentimientos se comunican, nuestros corazones están en armonía. ¿Quién sabe que a medianoche me sigues? 
+        Ambos despliegan las alas y se elevan volando alto. No sientas pena por mi añoranza, que me causa dolor.»
+      </p>
+      <br>
+      <p>
+        «Había una dama hermosa y elegante, cuyo rostro, una vez visto, no podía olvidar. 
+        Un día sin verla, el anhelo en mi corazón era como un frenesí. Soy como el ave fénix que gira y vuela alto en el cielo, buscando por todo el mundo a su fenghuang. 
+        Lamentablemente, la bella de mi corazón no vivía cerca de mi hogar. Uso el sonido del qin para sustituir las palabras de mi corazón, expresando temporalmente mis sentimientos internos. 
+        ¿Cuándo consentirás el matrimonio, para consolar mi ir y venir indeciso? Espero que mi virtud pueda emparejarse con la tuya, tomados de la mano estaremos juntos. 
+        Incapaz de volar contigo al unísono, en unión feliz por cien años, tal resultado doloroso me sume en la melancolía amorosa y deseo perecer. 
+        ¡Oh, ave fénix, ave fénix, has regresado a tu tierra natal! Deambulando sin rumbo fijo por el mundo, buscando al fenghuang en tu corazón. 
+        En el tiempo en que no encontraste al fenghuang, no sabías a dónde ir, ¿cómo podrías comprender los sentimientos en tu corazón después de entrar hoy por esta puerta? 
+        Hay una doncella bella y virtuosa, ella está en su aposento, aunque su residencia está cerca, esta bella mujer está lejos de mí, los sentimientos de añoranza están torturando mi corazón. 
+        ¿Cómo puedo obtener este buen destino, convertirnos en esposos, ser esos amorosos patos mandarines entrelazados? 
+        Deseo que yo, este ave fénix, pueda volar contigo, fenghuang, juntos por los cielos. 
+        ¡Oh, fenghuang, fenghuang, desea estar conmigo, une para siempre tu cola con la mía, nuestros sentimientos coinciden, nuestros corazones están en armonía. 
+        A medianoche me sigues, ¿quién lo sabrá? Despliega ambas alas y vuela lejos hacia el sur juntos, en vano por tu recuerdo y añoranza me causas tristeza.»
+      </p>
+      <a href="https://baike.baidu.com/es/item/El%20f%C3%A9nix%20macho%20busca%20al%20f%C3%A9nix%20hembra/526816#4-2">Ver letra de la cancion</a>
+    </div>
+  </div>
+
+  <div class="swipe-hint">Otra versión ↔</div>
+</div>
+
+        <div class="audio-player-box">
+        <span class="audio-label">Escuchar melodía mas fiel a la letra original</span>
+        <audio controls preload="metadata">
+            <source src="audio/M500001dMGZL1nMSDq.mp3" type="audio/mpeg">
+            Tu navegador no soporta la reproducción de audio.
+        </audio>
+        </div>
+
+
+
+        <div class="extra-songs-box">
+            <span class="extra-songs-label">las versiones que mas me gustaron para ti</span>
+            <div class="song-links-grid">
+                <a href="https://youtu.be/yLgEVkbfW7U?si=62kpFDmcrKCrzQWr" target="_blank" rel="noopener noreferrer" class="song-link-card">
+                <div class="song-link-meta">
+                    <span class="song-link-tag">Canción 1</span>
+                    <span class="song-link-title">Versión del Drama Chino "Amantes intocables" del 2018</span>
+                </div>
+                <span class="song-link-arrow">↗</span>
+                </a>
+
+                <a href="https://youtu.be/22HIGcYcCJU?si=0nrZYa-A7g2KmHKE" target="_blank" rel="noopener noreferrer" class="song-link-card">
+                <div class="song-link-meta">
+                    <span class="song-link-tag">Canción 2</span>
+                    <span class="song-link-title">Versión de la Actriz Bai lu, tambien del Drama Chino jijiji</span>
+                </div>
+
+                <span class="song-link-arrow">↗</span>
+                </a>
+            </div>
+        </div>
+
+        </article>
+
+        <!-- CAPÍTULO II -->
+        <article class="mb-28 reveal">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="font-chinese text-amberGold text-sm">二</span>
+                <span class="h-px w-6 bg-amberGold/40"></span>
+                <span class="text-[11px] uppercase tracking-[0.25em] text-ash font-medium">Capítulo II</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl text-ivory font-normal mb-7">
+                Cuatro paredes desnudas
+            </h2>
+            <div class="space-y-5 text-ash text-base sm:text-[17px] leading-[1.85] font-light">
+                <p>
+                    En una época en la que las mujeres tenían prohibido elegir su propio destino, Zhuo Wenjun tomó una decisión que desafió todas las normas sociales. No midió estatus, ni garantías, ni riquezas: confió plenamente en él y huyó de su hogar en medio de la noche para unir su vida a la de Sima Xiangru.
+                </p>
+                <p>
+                    Al llegar a la casa de él en Chengdu, descubrió la crudeza de su realidad: no había sirvientes, ni muebles, ni provisiones; únicamente <strong class="font-medium text-ivory">cuatro paredes desnudas</strong>. Su padre, furioso por la fuga, juró que no les daría ni una sola moneda.
+                </p>
+                <div class="glass-card rounded-2xl p-6 sm:p-7 my-8 border-l-2 border-l-amberGold">
+                    <p class="font-serif italic text-xl sm:text-2xl text-ivory leading-relaxed">
+                        «Ella lo había dejado todo por él, dispuesta a sostenerlo cuando él no tenía absolutamente nada.»
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- CAPÍTULO III -->
+        <article class="mb-28 reveal">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="font-chinese text-amberGold text-sm">三</span>
+                <span class="h-px w-6 bg-amberGold/40"></span>
+                <span class="text-[11px] uppercase tracking-[0.25em] text-ash font-medium">Capítulo III</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl text-ivory font-normal mb-7">
+                La humildad de la taberna
+            </h2>
+            <div class="space-y-5 text-ash text-base sm:text-[17px] leading-[1.85] font-light">
+                <p>
+                    Lejos de reprocharle la miseria, Zhuo Wenjun propuso regresar juntos a Linqiong. Vendieron sus últimos carruajes y caballos y abrieron una pequeña taberna de vino en medio del mercado.
+                </p>
+                <p>
+                    Mientras Sima Xiangru dejaba atrás el orgullo intelectual para vestir pantalones rústicos de jornalero y lavar tinajas junto a los trabajadores, Wenjun —criada como una dama noble— se paraba detrás del mostrador de barro sirviendo vino con serenidad y dignidad.
+                </p>
+                <p>
+                    Esa entrega silenciosa y sin arrogancia terminó conmoviendo a su padre, quien finalmente cedió y les entregó patrimonio suficiente para prosperar. Juntos superaron la prueba de la escasez.
+                </p>
+            </div>
+        </article>
+
+        <!-- CAPÍTULO IV + CARTA INTERACTIVA DE LOS 13 NÚMEROS -->
+        <article class="mb-28 reveal">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="font-chinese text-amberGold text-sm">四</span>
+                <span class="h-px w-6 bg-amberGold/40"></span>
+                <span class="text-[11px] uppercase tracking-[0.25em] text-ash font-medium">Capítulo IV</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl text-ivory font-normal mb-7">
+                La carta sin recuerdo
+            </h2>
+            <div class="space-y-5 text-ash text-base sm:text-[17px] leading-[1.85] font-light mb-10">
+                <p>
+                    Sin embargo, lo que la pobreza no pudo destruir, lo dañó el ego. Años después, gracias a sus obras literarias, Sima Xiangru ganó el favor del emperador Wu de Han y fue nombrado alto funcionario en la capital, Chang'an.
+                </p>
+                <p>
+                    Envuelto en halagos, poder y vanidad, se volvió frío y distante. Olvidó los días de lucha compartida, olvidó a la mujer que había estado detrás de un mostrador de barro por él, y comenzó a considerar tomar una concubina en la corte.
+                </p>
+                <p>
+                    Un día, tras largo silencio, le envió a Zhuo Wenjun una breve carta compuesta por apenas trece caracteres numéricos:
+                </p>
+            </div>
+
+            <!-- Módulo Interactivo Glassmorphism: La Carta de los 13 Caracteres -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 my-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl text-ivory">La Carta de los Trece Números</h3>
+                        <p class="text-xs sm:text-sm text-ash mt-0.5">Toca el espacio vacío para descubrir qué carácter omitió Sima Xiangru</p>
+                    </div>
+                    <span class="text-xs font-chinese px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-amberGold self-start">十三字书</span>
+                </div>
+
+                <!-- Grid de caracteres -->
+                <div class="grid grid-cols-5 sm:grid-cols-7 gap-2.5 sm:gap-3 mb-6">
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">一</div>
+                        <div class="text-[11px] text-dim mt-0.5">Uno</div>
+                    </div>
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">二</div>
+                        <div class="text-[11px] text-dim mt-0.5">Dos</div>
+                    </div>
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">三</div>
+                        <div class="text-[11px] text-dim mt-0.5">Tres</div>
+                    </div>
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">四</div>
+                        <div class="text-[11px] text-dim mt-0.5">Cuatro</div>
+                    </div>
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">五</div>
+                        <div class="text-[11px] text-dim mt-0.5">Cinco</div>
+                    </div>
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">六</div>
+                        <div class="text-[11px] text-dim mt-0.5">Seis</div>
+                    </div>
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">七</div>
+                        <div class="text-[11px] text-dim mt-0.5">Siete</div>
+                    </div>
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">八</div>
+                        <div class="text-[11px] text-dim mt-0.5">Ocho</div>
+                    </div>
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">九</div>
+                        <div class="text-[11px] text-dim mt-0.5">Nueve</div>
+                    </div>
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">十</div>
+                        <div class="text-[11px] text-dim mt-0.5">Diez</div>
+                    </div>
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">百</div>
+                        <div class="text-[11px] text-dim mt-0.5">Cien</div>
+                    </div>
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">千</div>
+                        <div class="text-[11px] text-dim mt-0.5">Mil</div>
+                    </div>
+                    <div class="number-tile rounded-xl p-2.5 text-center">
+                        <div class="font-chinese text-xl sm:text-2xl text-ivory">万</div>
+                        <div class="text-[11px] text-dim mt-0.5">Diez mil</div>
+                    </div>
+
+                    <!-- Carácter omitido interactivo -->
+                    <button id="missing-char-btn" onclick="revealMissingChar()" class="col-span-2 sm:col-span-1 missing-char-pulse bg-roseGold/15 hover:bg-roseGold/25 border border-dashed border-roseGold rounded-xl p-2.5 text-center cursor-pointer transition-all flex flex-col items-center justify-center">
+                        <div id="missing-char-symbol" class="font-chinese text-xl sm:text-2xl text-roseGold font-semibold">？</div>
+                        <div id="missing-char-label" class="text-[11px] text-roseGold font-medium mt-0.5">Tocar aquí</div>
+                    </button>
+                </div>
+
+                <!-- Revelación -->
+                <div id="missing-char-explanation" class="hidden bg-white/[0.03] border border-roseGold/30 rounded-2xl p-5 text-sm sm:text-base text-ash leading-relaxed transition-all">
+                    <div class="flex items-start gap-3.5">
+                        <span class="font-chinese text-2xl text-roseGold font-semibold mt-0.5">亿 / 忆</span>
+                        <div>
+                            <p class="font-medium text-ivory mb-1">La ausencia de «Cien millones» (<em>Yì</em>)</p>
+                            <p class="font-light">
+                                En la secuencia del uno al diez mil solo faltaba <strong>亿</strong> (<em>yì</em>, «cien millones»), que en chino es homófono exacto de <strong>忆</strong> (<em>yì</em>, «recuerdo» o «memoria»). Con esa frialdad, él le insinuaba: <em>«Ya no queda ningún recuerdo entre nosotros»</em>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- CAPÍTULO V: EL POEMA COMPLETO DE ZHUO WENJUN -->
+        <article class="mb-28 reveal">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="font-chinese text-amberGold text-sm">五</span>
+                <span class="h-px w-6 bg-amberGold/40"></span>
+                <span class="text-[11px] uppercase tracking-[0.25em] text-ash font-medium">Capítulo V</span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl text-ivory font-normal mb-7">
+                El poema que detuvo el abandono
+            </h2>
+            <div class="space-y-5 text-ash text-base sm:text-[17px] leading-[1.85] font-light mb-10">
+                <p>
+                    Al leer aquella carta, el corazón de Zhuo Wenjun se heló. No respondió con gritos ni con rencor, sino con una claridad tan digna que desarmó por completo el orgullo de su esposo. Le envió entonces el poema que inmortalizó su voz:
+                </p>
+            </div>
+
+            <!-- Tarjeta Editorial Destacada con el Poema Completo -->
+            <div class="glass-card-warm rounded-3xl p-8 sm:p-12 my-10 relative overflow-hidden">
+                <!-- Detalle decorativo sutil -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 mb-8 border-b border-white/[0.08]">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-amberGold font-medium block mb-1">Poema Original de Zhuo Wenjun</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-ivory italic">Canción del cabello blanco</h3>
+                    </div>
+                    <a href="https://baike.baidu.com/en/item/Song%20of%20White%20Hair/1537804?fromModule=lemma_innerlink"
+                     target="_blank"
+                    class="font-chinese text-lg text-amberGold/80 tracking-[0.3em]
+                            hover:text-amberGold transition-colors duration-300
+                            focus:outline-none focus-visible:ring-2 focus-visible:ring-amberGold/60 rounded">
+                    白马之歌
+                    </a>
+                </div>
+
+                <!-- Estrofas del poema -->
+                <div class="space-y-6 font-serif text-xl sm:text-2xl text-ivory/95 leading-[1.7] font-normal">
+                    <div class="space-y-2">
+                        <p>Blanca como la nieve de la montaña, brillante como la luna entre las nubes.</p>
+                        <p>He oído que tienes el corazón dividido, por eso he venido a despedirme.</p>
+                        <p>Hoy nos reunimos para un último brindis con vino, mañana nos despedimos a la orilla del agua.</p>
+                        <p>Camino lentamente junto al foso imperial, donde el agua fluye de este a oeste.</p>
+                    </div>
+
+                    <div class="w-10 h-px bg-amberGold/35 my-4"></div>
+
+                    <div class="space-y-2">
+                        <p>Tristeza tras tristeza, no hay necesidad de lágrimas al casarse.</p>
+                        <p class="text-transparent bg-clip-text bg-gradient-to-r from-amberGold to-roseGold italic font-medium">
+                            Solo deseo un hombre con un corazón sincero, que no me abandone hasta que nuestro cabello sea blanco, sin separarnos jamás.
+                        </p>
+                        <p>¡Qué flexible es la caña de bambú, y qué vivaz la cola del pez!</p>
+                        <p>Un hombre debería valorar el sentimiento verdadero, ¿de qué sirve la riqueza?</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-5 border-t border-white/[0.06] flex items-center justify-between text-xs text-dim">
+                    <span>Zhuo Wenjun (卓文君)</span>
+                    <span class="font-chinese">愿得一心人，白头不相离</span>
+                </div>
+            </div>
+            
+
+
+
+            <div class="space-y-5 text-ash text-base sm:text-[17px] leading-[1.85] font-light">
+                <p>
+                    Cuando Sima Xiangru leyó aquellos versos, la venda cayó de sus ojos. Comprendió la bajeza de su egoísmo y la magnitud de lo que estaba a punto de perder por vanidad y torpeza.
+                </p>
+                <p>
+                    Abrumado por la vergüenza y un arrepentimiento genuino, abandonó toda idea de alejarse de ella, pidió perdón con humildad y regresó a su lado para honrarla hasta el final de sus días.
+                </p>
+            </div>
+        </article>
+
+        <div class="modern-divider my-24"></div>
+
+        <!-- SECCIÓN FINAL: CARTA SINCERA DE ARREPENTIMIENTO -->
+        <section id="mi-carta" class="reveal">
+            <div class="glass-card rounded-3xl p-7 sm:p-12 border border-white/10 relative">
+                
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-9 pb-6 border-b border-white/[0.08]">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-[0.28em] text-roseGold font-medium block mb-1.5">Sima Xiangru • Zhuo Wenjun  </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl text-ivory font-normal">
+                            Te regalo esta historia
+                        </h2>
+                    </div>
+                    <span class="font-chinese text-sm text-amberGold/90 border border-amberGold/30 px-3 py-1.5 rounded-lg self-start">悔悟</span>
+                </div>
+
+                <div class="space-y-6 text-ash text-base sm:text-[17px] leading-[1.9] font-light">
+                    <p>
+                        Te comparto esta historia porque hoy me siento exactamente como Sima Xiangru en su peor momento: alguien que tuvo frente a sí a una mujer noble, valiente y entregada, y en lugar de cuidarla y darle paz, se dejó cegar por su propia torpeza.
+                    </p>
+
+                    <p>
+                        No vengo a excusarme ni a minimizar lo que paso. Reconozco que mis actitudes fueron nefastas. Fui orgulloso cuando debía ser humilde, fui controlador cuando debía darte libertad y calma, mentí cuando tú merecías transparencia absoluta, y convertí los detalles más pequeños en peleas constantes, tóxicas y dañinas que fueron desgastando tu corazón.
+                    </p>
+
+                    <p>
+                        Tú has sido como Zhuo Wenjun: has puesto sentimiento verdadero, paciencia y entrega donde yo puse ego y peleas. Y entiendo perfectamente que hayas llegado a tu límite y hayas tenido que decirme que ya no aguantas más este tipo de relación. Tienes toda la razón.
+                    </p>
+
+                    <div class="my-8 p-6 sm:p-7 rounded-2xl bg-white/[0.03] border-l-2 border-roseGold">
+                        <p class="font-serif italic text-xl sm:text-2xl text-ivory leading-relaxed">
+                            «Me duele en el alma haber sido yo quien lastimó a la persona que más amo. Perdóname por cada mentira victimista, por cada actitud controladora, por mi orgullo y por cada pelea absurda con la que te robé la tranquilidad.»
+                        </p>
+                    </div>
+
+                    <p>
+                        No te escribo esto para presionarte ni para pedirte que hagas como si nada hubiera pasado. Sé que la confianza no se exige sino se reconstruye en silencio, con hechos y con tiempo. Respeto profundamente lo que sientes y cualquier decisión que necesites tomar para cuidar tu corazón.
+                    </p>
+
+                    <p>
+                        Solo quiero que sepas que abrí los ojos. Que estoy dispuesto a trabajar de verdad en mí para arrancar de mi el orgullo, el control y las mentiras. Porque, como dice el poema de Zhuo Wenjun, lo único que realmente vale en esta vida es un sentimiento verdadero y un corazón sincero. Si algún día me das la oportunidad de volver a caminar contigo, quiero demostrarte con paz y respeto que aprendí a amarte bien.
+                    </p>
+                </div>
+
+                <!-- Cierre y gesto simbólico sin presión -->
+                <div class="mt-10 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                    <div>
+                        <p class="font-serif italic text-xl text-ivory">Con todo mi arrepentimiento y amor,</p>
+                        <p class="text-xs sm:text-sm text-dim mt-1">Alguien que solo quiere aprender a cuidarte de verdad.</p>
+                    </div>
+
+                    <button id="lantern-btn" onclick="lightLantern()" class="px-5 py-2.5 rounded-full bg-white/[0.04] hover:bg-amberGold/15 border border-amberGold/40 text-ivory text-xs sm:text-sm font-normal transition-all flex items-center gap-2.5 active:scale-95 self-start sm:self-auto">
+                        <span id="lantern-dot" class="w-2 h-2 rounded-full bg-dim transition-all"></span>
+                        <span id="lantern-text">Guardar estas palabras</span>
+                    </button>
+                </div>
+
+                <!-- Mensaje respetuoso al interactuar -->
+                <div id="lantern-message" class="hidden mt-6 p-4 rounded-2xl bg-white/[0.03] border border-amberGold/25 text-center text-xs sm:text-sm text-ash font-light">
+                    Gracias por tomarte el tiempo de leer hasta aquí. No hay prisa ni presión; tu paz siempre va primero.
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer minimalista -->
+    <footer class="relative z-10 text-center pb-12 px-4 text-xs text-dim">
+        <p class="font-chinese tracking-[0.3em] text-amberGold/60 mb-1.5">愿得一心人，白头不相离</p>
+        <p class="font-light">El corazón sincero de tu pequeño enamorado. Bryan</p>
+    </footer>
+
+    <!-- SCRIPTS: Audio sintetizado del Qin, Barra de Progreso, Partículas Ambientales e Interactividad -->
+    <script>
+        // 1. SINTETIZADOR DE GUQIN (ESCALA PENTATÓNICA) MEDIANTE WEB AUDIO API
+        let audioCtx = null;
+        const qinFrequencies = [130.81, 146.83, 164.81, 196.00, 220.00, 261.63, 293.66, 329.63, 392.00];
+        let noteIndex = 0;
+
+        function playQinNote() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const freq = qinFrequencies[noteIndex % qinFrequencies.length];
+                noteIndex++;
+
+                const osc = audioCtx.createOscillator();
+                const oscHarmonic = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.005, now + 0.35);
+                osc.frequency.exponentialRampToValueAtTime(freq, now + 1.4);
+
+                oscHarmonic.type = 'sine';
+                oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(920, now);
+                filter.frequency.exponentialRampToValueAtTime(210, now + 3.2);
+
+                gainNode.gain.setValueAtTime(0.001, now);
+                gainNode.gain.linearRampToValueAtTime(0.15, now + 0.04);
+                gainNode.gain.exponentialRampToValueAtTime(0.0008, now + 3.5);
+
+                osc.connect(filter);
+                oscHarmonic.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                osc.start(now);
+                oscHarmonic.start(now);
+                osc.stop(now + 3.6);
+                oscHarmonic.stop(now + 3.6);
+
+                const icon = document.getElementById('qin-icon');
+                icon.classList.add('bg-roseGold', 'scale-150');
+                setTimeout(() => {
+                    icon.classList.remove('bg-roseGold', 'scale-150');
+                }, 450);
+            } catch (e) {
+                // Manejo silencioso si el navegador restringe audio
+            }
+        }
+
+        // 2. REVELACIÓN INTERACTIVA DE LA CARTA DE LOS 13 CARACTERES
+        let missingCharRevealed = false;
+        function revealMissingChar() {
+            playQinNote();
+            const btn = document.getElementById('missing-char-btn');
+            const symbol = document.getElementById('missing-char-symbol');
+            const label = document.getElementById('missing-char-label');
+            const explanation = document.getElementById('missing-char-explanation');
+
+            if (!missingCharRevealed) {
+                symbol.textContent = '亿';
+                label.textContent = 'Sin recuerdo';
+                btn.classList.remove('missing-char-pulse', 'border-dashed', 'bg-roseGold/15');
+                btn.classList.add('bg-roseGold', 'border-solid');
+                symbol.classList.remove('text-roseGold');
+                symbol.classList.add('text-obsidian');
+                label.classList.remove('text-roseGold');
+                label.classList.add('text-obsidian/90');
+                
+                explanation.classList.remove('hidden');
+                missingCharRevealed = true;
+            }
+        }
+
+        // 3. GESTO SIMBÓLICO FINAL
+        function lightLantern() {
+            playQinNote();
+            const dot = document.getElementById('lantern-dot');
+            const text = document.getElementById('lantern-text');
+            const msg = document.getElementById('lantern-message');
+            const btn = document.getElementById('lantern-btn');
+
+            dot.classList.remove('bg-dim');
+            dot.classList.add('bg-amberGold', 'shadow-[0_0_10px_#d4a373]');
+            text.textContent = 'Palabras leídas con calma';
+            btn.classList.add('bg-amberGold/15', 'border-amberGold');
+            msg.classList.remove('hidden');
+        }
+
+        // 4. BARRA DE PROGRESO DE LECTURA
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('reading-progress').style.width = `${progress}%`;
+        });
+
+        // 5. ANIMACIÓN DE ENTRADA SUAVE AL HACER SCROLL
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 6. PARTÍCULAS AMBIENTALES DE LUZ CÁLIDA
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Ember {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : canvas.height + 15;
+                this.size = Math.random() * 2.2 + 0.8;
+                this.speedY = -(Math.random() * 0.35 + 0.12);
+                this.speedX = (Math.random() - 0.5) * 0.25;
+                this.alpha = Math.random() * 0.35 + 0.08;
+                this.isRose = Math.random() > 0.5;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < -15 || this.x < -15 || this.x > canvas.width + 15) {
+                    this.reset(false);
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.isRose ? '#c97b63' : '#d4a373';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            resizeCanvas();
+            const count = Math.min(35, Math.floor(window.innerWidth / 38));
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                particles.push(new Ember());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function() {
+            initParticles();
+            animateParticles();
+        };
+
+        function goToPoemSlide(index) {
+        const slider = document.getElementById('phoenixSlider');
+        if (!slider) return;
+        slider.scrollTo({
+            left: slider.clientWidth * index,
+            behavior: 'smooth'
+        });
+        }
+
+        function syncPoemTabs() {
+        const slider = document.getElementById('phoenixSlider');
+        const tabs = document.querySelectorAll('.poem-tab');
+        if (!slider || !tabs.length) return;
+        const activeIndex = Math.round(slider.scrollLeft / slider.clientWidth);
+        tabs.forEach((tab, idx) => {
+            tab.classList.toggle('active', idx === activeIndex);
+        });
+        }
+
+    </script>
+</body>
+</html>
